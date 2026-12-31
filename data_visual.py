@@ -32,7 +32,7 @@ def visualize(ax, x, y, cmap):
     elif y in dataset.CATEGORIES:
         groups = {k: g.dropna() for k, g in a.groupby(b)}
         boxes = ax.boxplot(list(groups.values()), tick_labels=list(groups),
-                           vert=False, patch_artist=True, medianprops={"color": "black"})
+                           orientation="horizontal", patch_artist=True, medianprops={"color": "black"})
         for box, color in zip(boxes["boxes"], cmap(np.linspace(.26, .76, len(groups)))):
             box.set_facecolor(color)
         ax.set(title="Распределение по группам", xlabel=x, ylabel=y)
