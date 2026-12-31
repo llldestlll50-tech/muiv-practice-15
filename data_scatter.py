@@ -9,6 +9,14 @@ from matplotlib import colormaps
 from PIL import Image, ImageTk
 import dataset
 
+LABEL = dict(zip(dataset.df.columns[1:], [
+    "Интервал обращений, с", "Уникальность обращений", "Длина последовательности",
+    "Длительность сеанса, мин", "Тип IP-адреса", "Число сеансов",
+    "Число пользователей", "Число уникальных API", "Источник", "Класс записи"
+]))
+VALUE = {"normal":"Обычные", "outlier":"Выбросы", "default":"Стандартный",
+         "datacenter":"Центр обработки данных", "E":"Источник E", "F":"Источник F"}
+
 MARKER = "h"  # сумма цифр 24 -> 6, шестиугольник с вершиной вверх
 
 
@@ -17,7 +25,7 @@ def scatter(ax, x, y, cmap):
     valid = a.notna() & b.notna()
     ax.scatter(a[valid], b[valid], marker=MARKER, c=b[valid], cmap=cmap,
                s=38, alpha=.77, edgecolors="#432043", linewidths=.45)
-    ax.set(xlabel=x, ylabel=y, title=f"Точечная диаграмма   •   {valid.sum()} пар")
+    ax.set(xlabel=LABEL[x], ylabel=LABEL[y], title=f"Точечная диаграмма   •   {valid.sum()} пар")
     ax.grid(alpha=.2)
     ax.set_axisbelow(True)
 
@@ -59,7 +67,7 @@ class ScatterApp:
             panel.grid(row=pos[0], column=pos[1], sticky="nsew", padx=4)
             for i, name in enumerate(self.fields):
                 row, col = (i, 0) if axis == "y" else divmod(i, 3)
-                btn = tk.Button(panel, text=name, font=("Arial", 9), padx=2, pady=2,
+                btn = tk.Button(panel, text=LABEL[name], font=("Arial", 9), padx=2, pady=2,
                                 command=lambda a=axis, n=name: self.choose(a, n))
                 btn.grid(row=row, column=col, sticky="nsew")
                 panel.columnconfigure(col, weight=1)
@@ -81,7 +89,7 @@ class ScatterApp:
             btn.configure(bg="#77225b" if active else "#f2edf1",
                           fg="white" if active else "#24202a", relief="sunken" if active else "raised")
         self.image = render(self.x, self.y, self.palette.get(), self.plot, self.size)
-        self.status.set(f"X = {self.x}     Y = {self.y}")
+        self.status.set(f"X = {LABEL[self.x]}     Y = {LABEL[self.y]}")
         self.show()
 
     def show(self):

@@ -52,7 +52,10 @@ class DrawApp(VisualApp):
         root.bind_all("<Button-3>", lambda e: self.mode(False))
         root.bind_all("<Control-z>", self.undo)
         root.bind_all("<Control-Z>", self.undo)
-        root.bind_all("<Control-Cyrillic_ya>", self.undo)
+        try:
+            root.bind_all("<Control-Cyrillic_ya>", self.undo)
+        except tk.TclError:
+            pass  # В этой сборке Tk нет кириллических имён клавиш.
 
     def controls(self):
         super().controls()

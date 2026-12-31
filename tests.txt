@@ -6,6 +6,6 @@ test_pen (__main__.Practice.test_pen) ... ok
 test_source (__main__.Practice.test_source) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.489s
+Ran 6 tests in 1.734s
 
 OK
